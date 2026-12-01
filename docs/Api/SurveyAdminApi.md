@@ -151,7 +151,7 @@ reactionAdminSurveyIdAggregationGet($id, $session): array<string,array>
 
 Get survey aggregation
 
-This endpoint returns an aggregation for the given survey.  __Note:__ Surveys is a premium feature and requires a valid subscription.  _only accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"`  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"`
+This endpoint returns an aggregation for the given survey.  ___property___ is item id  ___property.property___ are rating values for rating, option ids for selection or text; values are answer counts.  __Note:__ Surveys is a premium feature and requires a valid subscription.  _only accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"`  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"`
 
 ### Example
 
@@ -209,7 +209,7 @@ reactionAdminSurveyIdAnswerGet($id, $session, $cursor, $limit, $page): \OpenAPI\
 
 Get survey answers
 
-This endpoint returns all answer records for the given survey. If a limit is set, a cursor for this endpoint may be created to iterate over all groups.  __Note:__ Surveys is a premium feature and requires a valid subscription.  _only accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"`  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"`
+This endpoint returns all answer records for the given survey. If a limit is set, a cursor for this endpoint may be created to iterate over all groups.  ___answers.property___ is item id  __Note:__ Surveys is a premium feature and requires a valid subscription.  _only accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"`  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"`
 
 ### Example
 

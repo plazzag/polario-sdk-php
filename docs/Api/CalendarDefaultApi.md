@@ -24,7 +24,7 @@ calendarDefaultEntryGet($cursor, $page, $limit, $accept_language, $session): \Op
 
 Get calendar entries list for cursor
 
-This endpoint is for retrieving all entries for the requested cursor in default representation.  Cursor could be created here: POST /calendar/default/entry/search  _accessible without permission_
+This endpoint is for retrieving all entries for the requested cursor in default representation.  ___dataSet.property___ is item id.  ___widgets.property___ is widget id.  Cursor could be created here: POST /calendar/default/entry/search  _accessible without permission_
 
 ### Example
 
@@ -146,7 +146,7 @@ calendarDefaultEntryIdGet($id, $accept_language, $session): \OpenAPI\Client\Mode
 
 Get calendar entry
 
-This endpoint is for retrieving an entry of a calendar.  _accessible without permission_  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"` (not for \"Appointment\" calendars)
+This endpoint is for retrieving an entry of a calendar.  ___dataSet.property___ is item id.  ___widgets.property___ is widget id.  _accessible without permission_  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"` (not for \"Appointment\" calendars)
 
 ### Example
 
@@ -266,7 +266,7 @@ calendarDefaultIdContentGet($id, $cursor, $limit, $page, $accept_language, $sess
 
 Get calendar entries list for calendar
 
-This endpoint is for retrieving all entries of the requested calendar in default representation. The entries are sorted by `dateTime.dateStart:ASC` `dateTime.timeStart:ASC` `position:ASC`. If a limit is set, a cursor for this endpoint may be created to iterate over all calendar entries.  _accessible without permission_
+This endpoint is for retrieving all entries of the requested calendar in default representation. The entries are sorted by `dateTime.dateStart:ASC` `dateTime.timeStart:ASC` `position:ASC`. If a limit is set, a cursor for this endpoint may be created to iterate over all calendar entries.  ___dataSet.property___ is item id.  ___widgets.property___ is widget id.  _accessible without permission_
 
 ### Example
 

@@ -12,5 +12,6 @@ Name | Type | Description | Notes
 **system_template** | **bool** |  | [optional]
 **title** | **string** |  | [optional]
 **type** | **string** |  | [optional]
+**view_mode** | **string** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

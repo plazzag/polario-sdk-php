@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**email** | **string** | Deprecated: use Emails | [optional]
+**email** | **string** | Deprecated: use Emails; will be removed in 6.0 | [optional]
 **emails** | **string[]** |  | [optional]
 **ids** | **string[]** |  | [optional]
 

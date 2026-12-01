@@ -9,6 +9,8 @@ All URIs are relative to https://custom.polario.de/api, except if the operation 
 | [**configAdminMediaDefaultGet()**](MediaAdminApi.md#configAdminMediaDefaultGet) | **GET** /config/admin/media/default | Get factory default media configuration |
 | [**configAdminMediaGet()**](MediaAdminApi.md#configAdminMediaGet) | **GET** /config/admin/media | Get media configuration |
 | [**configAdminMediaPatch()**](MediaAdminApi.md#configAdminMediaPatch) | **PATCH** /config/admin/media | Update media configuration |
+| [**mediaAdminDownloadGet()**](MediaAdminApi.md#mediaAdminDownloadGet) | **GET** /media/admin/download | Download media items |
+| [**mediaAdminDownloadIdGet()**](MediaAdminApi.md#mediaAdminDownloadIdGet) | **GET** /media/admin/download/{id} | Get download status |
 | [**mediaAdminFolderGet()**](MediaAdminApi.md#mediaAdminFolderGet) | **GET** /media/admin/folder | Get folder list |
 | [**mediaAdminFolderIdDelete()**](MediaAdminApi.md#mediaAdminFolderIdDelete) | **DELETE** /media/admin/folder/{id} | Delete folder |
 | [**mediaAdminFolderIdGet()**](MediaAdminApi.md#mediaAdminFolderIdGet) | **GET** /media/admin/folder/{id} | Get folder |
@@ -203,6 +205,122 @@ No authorization required
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `mediaAdminDownloadGet()`
+
+```php
+mediaAdminDownloadGet($ids, $session): \OpenAPI\Client\Model\DownloadrequestResponse
+```
+
+Download media items
+
+This endpoint is for downloading multiple documents. Once started, the request is collection the files and put them into a zip file. The url to download the zip file from will be in the response after processing and available on calling this endpoint GET /media/admin/download/{id}  The download will automatically fail after 2h. After 2h downloads are released to be cleaned up.  The provided ids are interpreted as filter, so invalid or not accessible ids will be ignored.  _only accessible with permission_ : `\"ManageContent\"` `\"ManageGlobalMedia\"` `\"ManageProjects\"`  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageGlobalMedia\"` `\"ManageProjects\"`
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new OpenAPI\Client\Api\MediaAdminApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+$ids = 'ids_example'; // string | ids to download
+$session = 'session_example'; // string | JWT
+
+try {
+    $result = $apiInstance->mediaAdminDownloadGet($ids, $session);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling MediaAdminApi->mediaAdminDownloadGet: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **ids** | **string**| ids to download | |
+| **session** | **string**| JWT | |
+
+### Return type
+
+[**\OpenAPI\Client\Model\DownloadrequestResponse**](../Model/DownloadrequestResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `mediaAdminDownloadIdGet()`
+
+```php
+mediaAdminDownloadIdGet($id, $session): \OpenAPI\Client\Model\DownloadrequestResponse
+```
+
+Get download status
+
+This endpoint returns the information for a requested download  _accessible without permission_
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new OpenAPI\Client\Api\MediaAdminApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+$id = 'id_example'; // string | Download ID
+$session = 'session_example'; // string | JWT
+
+try {
+    $result = $apiInstance->mediaAdminDownloadIdGet($id, $session);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling MediaAdminApi->mediaAdminDownloadIdGet: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**| Download ID | |
+| **session** | **string**| JWT | [optional] |
+
+### Return type
+
+[**\OpenAPI\Client\Model\DownloadrequestResponse**](../Model/DownloadrequestResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `mediaAdminFolderGet()`
 
 ```php
@@ -211,7 +329,7 @@ mediaAdminFolderGet($session, $cursor, $limit, $page): \OpenAPI\Client\Model\Fol
 
 Get folder list
 
-This endpoint returns all media folders. If a limit is set, a cursor for this endpoint may be created to iterate over all folders.  _only accessible with permission_ : `\"ManageContent\"` `\"ManageGlobalMedia\"` `\"ManageProjects\"`  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageGlobalMedia\"` `\"ManageProjects\"`
+This endpoint returns all media folders. If a limit is set, a cursor for this endpoint may be created to iterate over all folders.  _accessible without permission_  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageGlobalMedia\"` `\"ManageProjects\"`
 
 ### Example
 
@@ -331,7 +449,7 @@ mediaAdminFolderIdGet($id, $session): \OpenAPI\Client\Model\FolderResponse
 
 Get folder
 
-This endpoint returns a media folder specified by the given id.  _only accessible with permission_ : `\"ManageContent\"` `\"ManageGlobalMedia\"` `\"ManageProjects\"`  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageGlobalMedia\"` `\"ManageProjects\"`
+This endpoint returns a media folder specified by the given id.  _accessible without permission_  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageGlobalMedia\"` `\"ManageProjects\"`
 
 ### Example
 
@@ -507,7 +625,7 @@ mediaAdminGet($session, $cursor, $limit, $page): \OpenAPI\Client\Model\MediaResp
 
 Get media items list
 
-This endpoint list all media items in admin representation. The output is filtered for the user permissions. If a limit is set, a cursor for this endpoint may be created to iterate over all media items.  _only accessible with permission_ : `\"ManageContent\"` `\"ManageGlobalMedia\"` `\"ManageProjects\"`  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageGlobalMedia\"` `\"ManageProjects\"`
+This endpoint list all media items in admin representation. The output is filtered for the user permissions. If a limit is set, a cursor for this endpoint may be created to iterate over all media items.  _accessible without permission_  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageGlobalMedia\"` `\"ManageProjects\"`
 
 ### Example
 
@@ -805,7 +923,7 @@ mediaAdminIdFileGet($id, $session)
 
 Get file
 
-This endpoint is for retrieving a media file directly.  The content type of the media file, will be the same as the file's MIME-Type. (E.g. when a jpg file was uploaded, the response will be an image/jpg)  Error messages are json encoded, as usual.  _Notice_: Do not use the `If-Modified-Since` header.  _only accessible with permission_ : `\"ManageContent\"` `\"ManageGlobalMedia\"` `\"ManageProjects\"`  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageGlobalMedia\"` `\"ManageProjects\"`
+This endpoint is for retrieving a media file directly.  The content type of the media file, will be the same as the file's MIME-Type. (E.g. when a jpg file was uploaded, the response will be an image/jpg)  Error messages are json encoded, as usual.  _Notice_: Do not use the `If-Modified-Since` header.  _accessible without permission_  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageGlobalMedia\"` `\"ManageProjects\"`
 
 ### Example
 
@@ -922,7 +1040,7 @@ mediaAdminIdGet($id, $session): \OpenAPI\Client\Model\MediaResponseAdmin
 
 Get media item
 
-This endpoint is for retrieving a media item with a signed url to the file in admin representation.  _only accessible with permission_ : `\"ManageContent\"` `\"ManageGlobalMedia\"` `\"ManageProjects\"`  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageGlobalMedia\"` `\"ManageProjects\"`
+This endpoint is for retrieving a media item with a signed url to the file in admin representation.  _accessible without permission_  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageGlobalMedia\"` `\"ManageProjects\"`
 
 ### Example
 
@@ -1098,7 +1216,7 @@ mediaAdminIdThumbnailGet($id, $session)
 
 Get thumbnail
 
-This endpoint is for retrieving the thumbnail of media file directly.  The content type of the media file, will be the same as the file's MIME-Type. (E.g. when a jpg file was uploaded, the response will be an image/jpg)  Error messages are json encoded, as usual.  _Notice_: Do not use the `If-Modified-Since` header.  _only accessible with permission_ : `\"ManageContent\"` `\"ManageGlobalMedia\"` `\"ManageProjects\"`  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageGlobalMedia\"` `\"ManageProjects\"`
+This endpoint is for retrieving the thumbnail of media file directly.  The content type of the media file, will be the same as the file's MIME-Type. (E.g. when a jpg file was uploaded, the response will be an image/jpg)  Error messages are json encoded, as usual.  _Notice_: Do not use the `If-Modified-Since` header.  _accessible without permission_  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageGlobalMedia\"` `\"ManageProjects\"`
 
 ### Example
 
@@ -1225,7 +1343,7 @@ mediaAdminSearchPost($session, $request): \OpenAPI\Client\Model\PaginationCursor
 
 Create cursor media items
 
-This endpoint returns a cursor for list media items in admin representation with applied filter and sort options. In case of cursor response total will be 0 the status 204 with not content is returned instead.  _only accessible with permission_ : `\"ManageContent\"` `\"ManageGlobalMedia\"` `\"ManageProjects\"`  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageGlobalMedia\"` `\"ManageProjects\"`
+This endpoint returns a cursor for list media items in admin representation with applied filter and sort options. In case of cursor response total will be 0 the status 204 with not content is returned instead.  _accessible without permission_  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageGlobalMedia\"` `\"ManageProjects\"`
 
 ### Example
 

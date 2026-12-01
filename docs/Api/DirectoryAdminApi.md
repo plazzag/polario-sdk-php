@@ -7,6 +7,7 @@ All URIs are relative to https://custom.polario.de/api, except if the operation 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
 | [**directoryAdminGet()**](DirectoryAdminApi.md#directoryAdminGet) | **GET** /directory/admin | Get directory list for cursor |
+| [**directoryAdminHistoryGet()**](DirectoryAdminApi.md#directoryAdminHistoryGet) | **GET** /directory/admin/history | Get directory content row history list |
 | [**directoryAdminIdAccessGet()**](DirectoryAdminApi.md#directoryAdminIdAccessGet) | **GET** /directory/admin/{id}/access | Get directory access configuration |
 | [**directoryAdminIdAccessPatch()**](DirectoryAdminApi.md#directoryAdminIdAccessPatch) | **PATCH** /directory/admin/{id}/access | Update directory access configuration |
 | [**directoryAdminIdContentGet()**](DirectoryAdminApi.md#directoryAdminIdContentGet) | **GET** /directory/admin/{id}/content | Get directory content rows list |
@@ -23,10 +24,12 @@ All URIs are relative to https://custom.polario.de/api, except if the operation 
 | [**directoryAdminIdSelectionsGet()**](DirectoryAdminApi.md#directoryAdminIdSelectionsGet) | **GET** /directory/admin/{id}/selections | Get directory detail view selections |
 | [**directoryAdminPost()**](DirectoryAdminApi.md#directoryAdminPost) | **POST** /directory/admin | Create directory |
 | [**directoryAdminProjectIdGet()**](DirectoryAdminApi.md#directoryAdminProjectIdGet) | **GET** /directory/admin/project/{id} | Get directory list for project |
+| [**directoryAdminRowHistorySearchPost()**](DirectoryAdminApi.md#directoryAdminRowHistorySearchPost) | **POST** /directory/admin/row/history/search | Create cursor directory content row history list |
 | [**directoryAdminRowIdAccessGet()**](DirectoryAdminApi.md#directoryAdminRowIdAccessGet) | **GET** /directory/admin/row/{id}/access | Get directory row access configuration |
 | [**directoryAdminRowIdAccessPatch()**](DirectoryAdminApi.md#directoryAdminRowIdAccessPatch) | **PATCH** /directory/admin/row/{id}/access | Update directory row access configuration |
 | [**directoryAdminRowIdDelete()**](DirectoryAdminApi.md#directoryAdminRowIdDelete) | **DELETE** /directory/admin/row/{id} | Delete directory content row |
 | [**directoryAdminRowIdGet()**](DirectoryAdminApi.md#directoryAdminRowIdGet) | **GET** /directory/admin/row/{id} | Get directory content row |
+| [**directoryAdminRowIdHistoryGet()**](DirectoryAdminApi.md#directoryAdminRowIdHistoryGet) | **GET** /directory/admin/row/{id}/history | Create cursor directory content row history list |
 | [**directoryAdminRowIdPut()**](DirectoryAdminApi.md#directoryAdminRowIdPut) | **PUT** /directory/admin/row/{id} | Update directory content row |
 | [**directoryAdminSearchPost()**](DirectoryAdminApi.md#directoryAdminSearchPost) | **POST** /directory/admin/search | Create cursor directories |
 | [**directoryAdminTemplateGet()**](DirectoryAdminApi.md#directoryAdminTemplateGet) | **GET** /directory/admin/template | Get directory template list |
@@ -80,6 +83,68 @@ try {
 ### Return type
 
 [**\OpenAPI\Client\Model\DirectoryAdminGet200ResponseInner[]**](../Model/DirectoryAdminGet200ResponseInner.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `directoryAdminHistoryGet()`
+
+```php
+directoryAdminHistoryGet($cursor, $page, $session, $limit): \OpenAPI\Client\Model\HistoryEntryResponse[]
+```
+
+Get directory content row history list
+
+This endpoint retrieves all history list entries for a cursor.  Cursor could be created here: POST /directory/admin/row/history/search Cursor could be created here: GET /directory/admin/row/{id}/history  _accessible without permission_
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new OpenAPI\Client\Api\DirectoryAdminApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+$cursor = 'cursor_example'; // string | id of the cursor used for pagination; required if page is set
+$page = 56; // int | current page index of the cursor used for pagination; required if cursor is set
+$session = 'session_example'; // string | JWT
+$limit = 56; // int | amount of results per page (1 ... 100)
+
+try {
+    $result = $apiInstance->directoryAdminHistoryGet($cursor, $page, $session, $limit);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DirectoryAdminApi->directoryAdminHistoryGet: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **cursor** | **string**| id of the cursor used for pagination; required if page is set | |
+| **page** | **int**| current page index of the cursor used for pagination; required if cursor is set | |
+| **session** | **string**| JWT | |
+| **limit** | **int**| amount of results per page (1 ... 100) | [optional] |
+
+### Return type
+
+[**\OpenAPI\Client\Model\HistoryEntryResponse[]**](../Model/HistoryEntryResponse.md)
 
 ### Authorization
 
@@ -1046,6 +1111,64 @@ No authorization required
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `directoryAdminRowHistorySearchPost()`
+
+```php
+directoryAdminRowHistorySearchPost($session, $request): \OpenAPI\Client\Model\PaginationCursorResponse
+```
+
+Create cursor directory content row history list
+
+This endpoint returns a cursor for list directory content row history entries in admin representation with applied filter and sort options. In case of cursor response total will be 0 the status 204 with not content is returned instead.  _only accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"`  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"`
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new OpenAPI\Client\Api\DirectoryAdminApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+$session = 'session_example'; // string | JWT
+$request = new \OpenAPI\Client\Model\HistoryCursorRequest(); // \OpenAPI\Client\Model\HistoryCursorRequest | options to create cursor
+
+try {
+    $result = $apiInstance->directoryAdminRowHistorySearchPost($session, $request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DirectoryAdminApi->directoryAdminRowHistorySearchPost: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **session** | **string**| JWT | |
+| **request** | [**\OpenAPI\Client\Model\HistoryCursorRequest**](../Model/HistoryCursorRequest.md)| options to create cursor | |
+
+### Return type
+
+[**\OpenAPI\Client\Model\PaginationCursorResponse**](../Model/PaginationCursorResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `directoryAdminRowIdAccessGet()`
 
 ```php
@@ -1266,6 +1389,64 @@ try {
 ### Return type
 
 [**\OpenAPI\Client\Model\ContentRowResponseAdmin**](../Model/ContentRowResponseAdmin.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `directoryAdminRowIdHistoryGet()`
+
+```php
+directoryAdminRowIdHistoryGet($id, $session): \OpenAPI\Client\Model\PaginationCursorResponse
+```
+
+Create cursor directory content row history list
+
+This endpoint returns a cursor for complete history entries list for a directory content row. In case of cursor response total will be 0 the status 204 with not content is returned instead.  _only accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"`  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"`
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new OpenAPI\Client\Api\DirectoryAdminApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+$id = 'id_example'; // string | Directory ID
+$session = 'session_example'; // string | JWT
+
+try {
+    $result = $apiInstance->directoryAdminRowIdHistoryGet($id, $session);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DirectoryAdminApi->directoryAdminRowIdHistoryGet: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**| Directory ID | |
+| **session** | **string**| JWT | |
+
+### Return type
+
+[**\OpenAPI\Client\Model\PaginationCursorResponse**](../Model/PaginationCursorResponse.md)
 
 ### Authorization
 

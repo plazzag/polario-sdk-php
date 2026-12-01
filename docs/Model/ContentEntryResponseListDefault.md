@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **published_at** | **int** |  | [optional]
 **rating_enabled** | **bool** |  | [optional]
 **start** | **int** |  | [optional]
+**time_zone** | **string** | IANA Time Zone | [optional]
 **title** | **string** |  | [optional]
 **translations** | [**\OpenAPI\Client\Model\ContentEntryTranslation[]**](ContentEntryTranslation.md) |  | [optional]
 

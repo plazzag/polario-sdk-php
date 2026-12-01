@@ -42,7 +42,7 @@ calendarAdminEntryGet($cursor, $page, $session, $limit): \OpenAPI\Client\Model\C
 
 Get calendar entries list for cursor
 
-This endpoint is for retrieving all entries for the requested cursor in admin representation.  Cursor could be created here: POST /calendar/admin/entry/search  _only accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"`
+This endpoint is for retrieving all entries for the requested cursor in admin representation.  Cursor could be created here: POST /calendar/admin/entry/search  ___dataSet.property___ is item id.  ___widgets.property___ is widget id.  _only accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"`
 
 ### Example
 
@@ -400,7 +400,7 @@ calendarAdminEntryIdGet($id, $session): \OpenAPI\Client\Model\CalendarAdminEntry
 
 Get calendar entry
 
-This endpoint is for retrieving an entry of a calendar.  _only accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"`  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"` (not for \"Appointment\" calendars)
+This endpoint is for retrieving an entry of a calendar.  ___dataSet.property___ is item id.  ___widgets.property___ is widget id.  _only accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"`  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"` (not for \"Appointment\" calendars)
 
 ### Example
 
@@ -458,7 +458,7 @@ calendarAdminEntryIdPut($id, $session, $request): \OpenAPI\Client\Model\Calendar
 
 Update calendar entry
 
-This endpoint is for updating a calendar entry. Calendars of `type` \"Appointment\" are readonly.  __Note:__ Widgets for tab type `WidgetPartyDirectory` must not have a `referenceId`  _only accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"`  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"` (not for \"Appointment\" calendars)
+This endpoint is for updating a calendar entry. Calendars of `type` \"Appointment\" are readonly.  __Note:__ Widgets for tab type `WidgetPartyDirectory` must not have a `referenceId`  ___dataSet.property___ is item id.  ___widgets.property___ is widget id.  _only accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"`  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"` (not for \"Appointment\" calendars)
 
 ### Example
 
@@ -694,7 +694,7 @@ calendarAdminIdContentGet($id, $session, $cursor, $limit, $page): \OpenAPI\Clien
 
 Get calendar entries list for calendar
 
-This endpoint is for retrieving all entries of the requested calendar in admin representation. The entries are sorted by `dateTime.dateStart:ASC` `dateTime.timeStart:ASC` `position:ASC`. If a limit is set, a cursor for this endpoint may be created to iterate over all calendar entries.  _only accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"`  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"` (not for \"Appointment\" calendars)
+This endpoint is for retrieving all entries of the requested calendar in admin representation. The entries are sorted by `dateTime.dateStart:ASC` `dateTime.timeStart:ASC` `position:ASC`. If a limit is set, a cursor for this endpoint may be created to iterate over all calendar entries.  ___dataSet.property___ is item id.  ___widgets.property___ is widget id.  _only accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"`  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"` (not for \"Appointment\" calendars)
 
 ### Example
 
@@ -758,7 +758,7 @@ calendarAdminIdContentPost($id, $session, $request): \OpenAPI\Client\Model\Calen
 
 Add calendar entries
 
-This endpoint is for adding new entries to the requested calendar. Calendars of `type` \"Appointment\" are readonly. In case of response status is 205 the request was only executed partial. Use GET to receive the stored configuration.  __Note:__ Widgets for tab type `WidgetPartyDirectory` must not have a `referenceId`  _only accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"`  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"` (not for \"Appointment\" calendars)
+This endpoint is for adding new entries to the requested calendar. Calendars of `type` \"Appointment\" are readonly. In case of response status is 205 the request was only executed partial. Use GET to receive the stored configuration.  ___dataSet.property___ is item id.  ___widgets.property___ is widget id.  __Note:__ Widgets for tab type `WidgetPartyDirectory` must not have a `referenceId`  _only accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"`  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"` (not for \"Appointment\" calendars)
 
 ### Example
 

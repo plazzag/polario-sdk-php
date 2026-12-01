@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **id** | **string** |  | [optional]
 **options** | [**\OpenAPI\Client\Model\SurveyResponseItemOptionDefault[]**](SurveyResponseItemOptionDefault.md) |  | [optional]
 **required** | **bool** |  | [optional]
-**settings** | [**\OpenAPI\Client\Model\ModelSurveyItemSettings**](ModelSurveyItemSettings.md) |  | [optional]
+**settings** | [**\OpenAPI\Client\Model\SurveyResponseItemSettingsDefault**](SurveyResponseItemSettingsDefault.md) |  | [optional]
 **title** | **string** |  | [optional]
 **translations** | [**\OpenAPI\Client\Model\SurveyTranslationItemResponse[]**](SurveyTranslationItemResponse.md) |  | [optional]
 **type** | **string** |  | [optional]
