@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**rating** | [**\OpenAPI\Client\Model\ModelSurveyItemSettingsRating**](ModelSurveyItemSettingsRating.md) |  | [optional]
 **selection** | [**\OpenAPI\Client\Model\ModelSurveyItemSettingsSelection**](ModelSurveyItemSettingsSelection.md) |  | [optional]
 **text** | [**\OpenAPI\Client\Model\ModelSurveyItemSettingsText**](ModelSurveyItemSettingsText.md) |  | [optional]
 

@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **rating_enabled** | **bool** |  | [optional]
 **start** | **int** |  | [optional]
 **stream_id** | **string** | Deprecated: will be removed in 6.0 | [optional]
+**time_zone** | **string** | IANA Time Zone | [optional]
 **title** | **string** |  | [optional]
 **translations** | [**\OpenAPI\Client\Model\ContentEntryTranslation[]**](ContentEntryTranslation.md) |  | [optional]
 

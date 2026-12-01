@@ -20,6 +20,10 @@ __Types:__
 * strings that are not specified to be html formatted should not be interpreted as html to avoid unexpected bahavior, like xss attacks
 * timestamps are considered to be in unix time
 
+__Route access:__
+
+* for all admin endpoints at least one admin role is required
+
 __Headers:__
 
 * ___Platform___: can be always set as header param to specify the platform of the request for the logging output
@@ -257,6 +261,7 @@ Class | Method | HTTP request | Description
 *ConnectedAppApi* | [**authConnectedAppIdSessionPost**](docs/Api/ConnectedAppApi.md#authconnectedappidsessionpost) | **POST** /auth/connected-app/{id}/session | Create session
 *ConnectedAppApi* | [**authConnectedAppPost**](docs/Api/ConnectedAppApi.md#authconnectedapppost) | **POST** /auth/connected-app | Create connected app
 *DirectoryAdminApi* | [**directoryAdminGet**](docs/Api/DirectoryAdminApi.md#directoryadminget) | **GET** /directory/admin | Get directory list for cursor
+*DirectoryAdminApi* | [**directoryAdminHistoryGet**](docs/Api/DirectoryAdminApi.md#directoryadminhistoryget) | **GET** /directory/admin/history | Get directory content row history list
 *DirectoryAdminApi* | [**directoryAdminIdAccessGet**](docs/Api/DirectoryAdminApi.md#directoryadminidaccessget) | **GET** /directory/admin/{id}/access | Get directory access configuration
 *DirectoryAdminApi* | [**directoryAdminIdAccessPatch**](docs/Api/DirectoryAdminApi.md#directoryadminidaccesspatch) | **PATCH** /directory/admin/{id}/access | Update directory access configuration
 *DirectoryAdminApi* | [**directoryAdminIdContentGet**](docs/Api/DirectoryAdminApi.md#directoryadminidcontentget) | **GET** /directory/admin/{id}/content | Get directory content rows list
@@ -273,10 +278,12 @@ Class | Method | HTTP request | Description
 *DirectoryAdminApi* | [**directoryAdminIdSelectionsGet**](docs/Api/DirectoryAdminApi.md#directoryadminidselectionsget) | **GET** /directory/admin/{id}/selections | Get directory detail view selections
 *DirectoryAdminApi* | [**directoryAdminPost**](docs/Api/DirectoryAdminApi.md#directoryadminpost) | **POST** /directory/admin | Create directory
 *DirectoryAdminApi* | [**directoryAdminProjectIdGet**](docs/Api/DirectoryAdminApi.md#directoryadminprojectidget) | **GET** /directory/admin/project/{id} | Get directory list for project
+*DirectoryAdminApi* | [**directoryAdminRowHistorySearchPost**](docs/Api/DirectoryAdminApi.md#directoryadminrowhistorysearchpost) | **POST** /directory/admin/row/history/search | Create cursor directory content row history list
 *DirectoryAdminApi* | [**directoryAdminRowIdAccessGet**](docs/Api/DirectoryAdminApi.md#directoryadminrowidaccessget) | **GET** /directory/admin/row/{id}/access | Get directory row access configuration
 *DirectoryAdminApi* | [**directoryAdminRowIdAccessPatch**](docs/Api/DirectoryAdminApi.md#directoryadminrowidaccesspatch) | **PATCH** /directory/admin/row/{id}/access | Update directory row access configuration
 *DirectoryAdminApi* | [**directoryAdminRowIdDelete**](docs/Api/DirectoryAdminApi.md#directoryadminrowiddelete) | **DELETE** /directory/admin/row/{id} | Delete directory content row
 *DirectoryAdminApi* | [**directoryAdminRowIdGet**](docs/Api/DirectoryAdminApi.md#directoryadminrowidget) | **GET** /directory/admin/row/{id} | Get directory content row
+*DirectoryAdminApi* | [**directoryAdminRowIdHistoryGet**](docs/Api/DirectoryAdminApi.md#directoryadminrowidhistoryget) | **GET** /directory/admin/row/{id}/history | Create cursor directory content row history list
 *DirectoryAdminApi* | [**directoryAdminRowIdPut**](docs/Api/DirectoryAdminApi.md#directoryadminrowidput) | **PUT** /directory/admin/row/{id} | Update directory content row
 *DirectoryAdminApi* | [**directoryAdminSearchPost**](docs/Api/DirectoryAdminApi.md#directoryadminsearchpost) | **POST** /directory/admin/search | Create cursor directories
 *DirectoryAdminApi* | [**directoryAdminTemplateGet**](docs/Api/DirectoryAdminApi.md#directoryadmintemplateget) | **GET** /directory/admin/template | Get directory template list
@@ -430,6 +437,8 @@ Class | Method | HTTP request | Description
 *MediaAdminApi* | [**configAdminMediaDefaultGet**](docs/Api/MediaAdminApi.md#configadminmediadefaultget) | **GET** /config/admin/media/default | Get factory default media configuration
 *MediaAdminApi* | [**configAdminMediaGet**](docs/Api/MediaAdminApi.md#configadminmediaget) | **GET** /config/admin/media | Get media configuration
 *MediaAdminApi* | [**configAdminMediaPatch**](docs/Api/MediaAdminApi.md#configadminmediapatch) | **PATCH** /config/admin/media | Update media configuration
+*MediaAdminApi* | [**mediaAdminDownloadGet**](docs/Api/MediaAdminApi.md#mediaadmindownloadget) | **GET** /media/admin/download | Download media items
+*MediaAdminApi* | [**mediaAdminDownloadIdGet**](docs/Api/MediaAdminApi.md#mediaadmindownloadidget) | **GET** /media/admin/download/{id} | Get download status
 *MediaAdminApi* | [**mediaAdminFolderGet**](docs/Api/MediaAdminApi.md#mediaadminfolderget) | **GET** /media/admin/folder | Get folder list
 *MediaAdminApi* | [**mediaAdminFolderIdDelete**](docs/Api/MediaAdminApi.md#mediaadminfolderiddelete) | **DELETE** /media/admin/folder/{id} | Delete folder
 *MediaAdminApi* | [**mediaAdminFolderIdGet**](docs/Api/MediaAdminApi.md#mediaadminfolderidget) | **GET** /media/admin/folder/{id} | Get folder
@@ -634,6 +643,9 @@ Class | Method | HTTP request | Description
 *ShippingAdminApi* | [**shippingAdminAccountIdPut**](docs/Api/ShippingAdminApi.md#shippingadminaccountidput) | **PUT** /shipping/admin/Account/{id} | Start account shipping process
 *ShippingAdminApi* | [**shippingAdminAccountPost**](docs/Api/ShippingAdminApi.md#shippingadminaccountpost) | **POST** /shipping/admin/Account | Create account shipping
 *ShippingAdminApi* | [**shippingAdminIdGet**](docs/Api/ShippingAdminApi.md#shippingadminidget) | **GET** /shipping/admin/{id} | Get shipping
+*SkeletonAdminApi* | [**skeletonAdminHistoryGet**](docs/Api/SkeletonAdminApi.md#skeletonadminhistoryget) | **GET** /skeleton/admin/history | Get skeleton history list
+*SkeletonAdminApi* | [**skeletonAdminHistorySearchPost**](docs/Api/SkeletonAdminApi.md#skeletonadminhistorysearchpost) | **POST** /skeleton/admin/history/search | Create cursor skeleton history list
+*SkeletonAdminApi* | [**skeletonAdminIdHistoryGet**](docs/Api/SkeletonAdminApi.md#skeletonadminidhistoryget) | **GET** /skeleton/admin/{id}/history | Create cursor skeleton history list
 *StreamAdminApi* | [**streamAdminIdAccessGet**](docs/Api/StreamAdminApi.md#streamadminidaccessget) | **GET** /stream/admin/{id}/access | Get stream access configuration
 *StreamAdminApi* | [**streamAdminIdAccessPatch**](docs/Api/StreamAdminApi.md#streamadminidaccesspatch) | **PATCH** /stream/admin/{id}/access | Update stream access configuration
 *StreamAdminApi* | [**streamAdminIdDelete**](docs/Api/StreamAdminApi.md#streamadminiddelete) | **DELETE** /stream/admin/{id} | Delete stream
@@ -933,6 +945,9 @@ Class | Method | HTTP request | Description
 - [GroupPostRequest](docs/Model/GroupPostRequest.md)
 - [GroupResponse](docs/Model/GroupResponse.md)
 - [GuestvisitRequest](docs/Model/GuestvisitRequest.md)
+- [HistoryCursorFilterOptionAdmin](docs/Model/HistoryCursorFilterOptionAdmin.md)
+- [HistoryCursorRequest](docs/Model/HistoryCursorRequest.md)
+- [HistoryEntryResponse](docs/Model/HistoryEntryResponse.md)
 - [IndexAdminGet200ResponseInner](docs/Model/IndexAdminGet200ResponseInner.md)
 - [IndexAdminObjectTypeObjectIdGet200Response](docs/Model/IndexAdminObjectTypeObjectIdGet200Response.md)
 - [IndexCursorRequestAdmin](docs/Model/IndexCursorRequestAdmin.md)
@@ -1077,6 +1092,7 @@ Class | Method | HTTP request | Description
 - [ModelFeatureEnabled](docs/Model/ModelFeatureEnabled.md)
 - [ModelFeaturePaidUntil](docs/Model/ModelFeaturePaidUntil.md)
 - [ModelGeoInformation](docs/Model/ModelGeoInformation.md)
+- [ModelHistoryAction](docs/Model/ModelHistoryAction.md)
 - [ModelJourneyProcessStageStatus](docs/Model/ModelJourneyProcessStageStatus.md)
 - [ModelJourneyStageStartCondition](docs/Model/ModelJourneyStageStartCondition.md)
 - [ModelJourneyStageStartConditionOffset](docs/Model/ModelJourneyStageStartConditionOffset.md)
@@ -1094,6 +1110,8 @@ Class | Method | HTTP request | Description
 - [ModelNotificationJobLocalization](docs/Model/ModelNotificationJobLocalization.md)
 - [ModelNotificationRecipients](docs/Model/ModelNotificationRecipients.md)
 - [ModelNotificationTranslation](docs/Model/ModelNotificationTranslation.md)
+- [ModelObjectCreator](docs/Model/ModelObjectCreator.md)
+- [ModelObjectHistoryLatest](docs/Model/ModelObjectHistoryLatest.md)
 - [ModelObjectIdentification](docs/Model/ModelObjectIdentification.md)
 - [ModelObjectType](docs/Model/ModelObjectType.md)
 - [ModelOperation](docs/Model/ModelOperation.md)
@@ -1126,6 +1144,8 @@ Class | Method | HTTP request | Description
 - [ModelStreamTranslation](docs/Model/ModelStreamTranslation.md)
 - [ModelSurveyItemCondition](docs/Model/ModelSurveyItemCondition.md)
 - [ModelSurveyItemSettings](docs/Model/ModelSurveyItemSettings.md)
+- [ModelSurveyItemSettingsRating](docs/Model/ModelSurveyItemSettingsRating.md)
+- [ModelSurveyItemSettingsRatingValue](docs/Model/ModelSurveyItemSettingsRatingValue.md)
 - [ModelSurveyItemSettingsSelection](docs/Model/ModelSurveyItemSettingsSelection.md)
 - [ModelSurveyItemSettingsText](docs/Model/ModelSurveyItemSettingsText.md)
 - [ModelSurveyParticipationAnswer](docs/Model/ModelSurveyParticipationAnswer.md)
@@ -1300,9 +1320,13 @@ Class | Method | HTTP request | Description
 - [SurveyResponseItemDefault](docs/Model/SurveyResponseItemDefault.md)
 - [SurveyResponseItemOptionAdmin](docs/Model/SurveyResponseItemOptionAdmin.md)
 - [SurveyResponseItemOptionDefault](docs/Model/SurveyResponseItemOptionDefault.md)
+- [SurveyResponseItemSettingsDefault](docs/Model/SurveyResponseItemSettingsDefault.md)
+- [SurveyResponseItemSettingsRatingDefault](docs/Model/SurveyResponseItemSettingsRatingDefault.md)
+- [SurveyResponseItemSettingsRatingValueDefault](docs/Model/SurveyResponseItemSettingsRatingValueDefault.md)
 - [SurveyResponseListAdmin](docs/Model/SurveyResponseListAdmin.md)
 - [SurveyTranslationItemOptionResponse](docs/Model/SurveyTranslationItemOptionResponse.md)
 - [SurveyTranslationItemResponse](docs/Model/SurveyTranslationItemResponse.md)
+- [SurveyTranslationRatingItemValueResponse](docs/Model/SurveyTranslationRatingItemValueResponse.md)
 - [SurveyTranslationResponse](docs/Model/SurveyTranslationResponse.md)
 - [SurveyanswerCursorRequestAdmin](docs/Model/SurveyanswerCursorRequestAdmin.md)
 - [SurveyanswerResponseAdmin](docs/Model/SurveyanswerResponseAdmin.md)
@@ -1337,6 +1361,6 @@ vendor/bin/phpunit
 
 This PHP package is automatically generated by the [OpenAPI Generator](https://openapi-generator.tech) project:
 
-- API version: `5.12.0`
-    - Generator version: `7.25.0`
+- API version: `5.13.0`
+    - Generator version: `7.27.0`
 - Build package: `org.openapitools.codegen.languages.PhpClientCodegen`

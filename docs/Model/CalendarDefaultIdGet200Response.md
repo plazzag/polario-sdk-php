@@ -15,5 +15,6 @@ Name | Type | Description | Notes
 **title** | **string** |  | [optional]
 **translations** | [**\OpenAPI\Client\Model\CalendarTranslationResponse[]**](CalendarTranslationResponse.md) |  | [optional]
 **type** | **string** |  | [optional]
+**view_mode** | **string** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

@@ -12,5 +12,6 @@ Name | Type | Description | Notes
 **period** | [**\OpenAPI\Client\Model\ModelDatePeriod**](ModelDatePeriod.md) |  | [optional]
 **title** | **string** |  | [optional]
 **type** | **string** |  | [optional]
+**view_mode** | **string** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

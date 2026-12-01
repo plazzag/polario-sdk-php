@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **channel_url** | **string** |  | [optional]
 **cover_url** | **string** |  | [optional]
 **creator** | **string** | account id | [optional]
+**creator_name** | **string** | snapshot | [optional]
 **custom_type** | **string** |  | [optional]
 **is_access_code_required** | **bool** |  | [optional]
 **is_public** | **bool** |  | [optional]

@@ -41,7 +41,7 @@ Name | Type | Description | Notes
 **link_behavior** | **string** | only for Button, IconText and Image type; Has no effect if the url matches with the web app | [optional]
 **longitude** | **float** | (model.GeoInformation); only for Map type on page and news; only for TextAddress subtype on directory and calendar | [optional]
 **max_elements** | **int** | only for CalendarEntry, DirectoryContentRow, MediaFolder and News type | [optional]
-**order** | **string** | only for DirectoryContentRow type | [optional]
+**order** | **string** | only for DirectoryContentRow type; for &#x60;\&quot;Custom\&quot;&#x60; property &#x60;sort\&quot; is used | [optional]
 **orientation** | **string** | only for Button type | [optional]
 **padding_bottom** | **string** | padding for the bottom or null if no padding is present; must be null for CalendarEntry, DirectoryContentRow, News and Spacer and Webview type | [optional]
 **padding_end** | **string** | padding for the end (horizontal) or null if no padding is present; must be null for CalendarEntry, DirectoryContentRow, News and Spacer and Webview type | [optional]

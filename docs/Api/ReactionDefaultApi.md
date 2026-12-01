@@ -761,7 +761,7 @@ reactionDefaultRatingObjectTypeObjectIdPost($object_type, $object_id, $session, 
 
 Create a rating
 
-This endpoint is for creating a rating.  _accessible without permission_  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"` `\"ManageGlobalMedia\"`
+This endpoint is for creating a rating. Calendar entry ratings require `ratingEnabled` to be true and the event start time to be reached. Otherwise, status 409 is returned.  _accessible without permission_  _fully accessible with permission_ : `\"ManageContent\"` `\"ManageProjects\"` `\"ManageGlobalMedia\"`
 
 ### Example
 
